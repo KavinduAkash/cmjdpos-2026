@@ -40,7 +40,7 @@ public class CustomerController implements Initializable {
     @FXML
     void clickSaveCustomerBtn(ActionEvent event) {
         try {
-            String id = customerIdTextField.getText();
+            
             String name = customerNameTextField.getText();
             String phone = customerPhoneTextField.getText();
             String email = customerEmailTextFiled.getText();
@@ -52,16 +52,15 @@ public class CustomerController implements Initializable {
 
             Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
         
-            // INSERT INTO customer VALUES(1, "Kavindu", "0765544422", "kavindu@ijse.lk", "Panadura")
-            String sql = "INSERT INTO customer VALUES(?, ?, ?, ?, ?)";
+            // INSERT INTO customer(name, phone, email, address) VALUES("Kavindu", "0765544422", "kavindu@ijse.lk", "Panadura")
+            String sql = "INSERT INTO customer(name, phone, email, address) VALUES(?, ?, ?, ?)";
             
             PreparedStatement ptsm = connection.prepareStatement(sql);
             
-            ptsm.setInt(1, Integer.parseInt(id));
-            ptsm.setString(2, name);
-            ptsm.setString(3, phone);
-            ptsm.setString(4, email);
-            ptsm.setString(5, address);
+            ptsm.setString(1, name);
+            ptsm.setString(2, phone);
+            ptsm.setString(3, email);
+            ptsm.setString(4, address);
             
             int result = ptsm.executeUpdate();
             
@@ -73,6 +72,7 @@ public class CustomerController implements Initializable {
         
         } catch(Exception e) {
            // Handle in this way
+           e.printStackTrace();
            System.out.println("Something went wrong!");
         }
     }

@@ -28,37 +28,37 @@
             </StackPane>
             <AnchorPane prefHeight="262.0" prefWidth="800.0">
                <children>
-                  <VBox layoutX="43.0" layoutY="28.0" prefHeight="43.0" prefWidth="169.0">
+                  <VBox layoutX="43.0" layoutY="7.0" prefHeight="43.0" prefWidth="548.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Customer ID" />
                         <TextField fx:id="customerIdTextField" />
                      </children>
                   </VBox>
-                  <VBox layoutX="225.0" layoutY="28.0" prefHeight="43.0" prefWidth="169.0">
+                  <VBox layoutX="43.0" layoutY="67.0" prefHeight="43.0" prefWidth="351.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Customer Name" />
                         <TextField fx:id="customerNameTextField" />
                      </children>
                   </VBox>
-                  <VBox layoutX="407.0" layoutY="28.0" prefHeight="43.0" prefWidth="169.0">
+                  <VBox layoutX="407.0" layoutY="67.0" prefHeight="43.0" prefWidth="169.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Customer Phone" />
                         <TextField fx:id="customerPhoneTextField" />
                      </children>
                   </VBox>
-                  <VBox layoutX="588.0" layoutY="28.0" prefHeight="43.0" prefWidth="169.0">
+                  <VBox layoutX="588.0" layoutY="67.0" prefHeight="43.0" prefWidth="169.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Customer Email" />
                         <TextField fx:id="customerEmailTextFiled" />
                      </children>
                   </VBox>
-                  <VBox layoutX="43.0" layoutY="86.0" prefHeight="101.0" prefWidth="715.0">
+                  <VBox layoutX="43.0" layoutY="118.0" prefHeight="101.0" prefWidth="715.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Customer Address" />
                         <TextArea fx:id="customerAddressTextArea" prefHeight="200.0" prefWidth="200.0" />
                      </children>
                   </VBox>
-                  <HBox alignment="CENTER_RIGHT" layoutX="366.0" layoutY="200.0" prefHeight="50.0" prefWidth="392.0">
+                  <HBox alignment="CENTER_RIGHT" layoutX="366.0" layoutY="226.0" prefHeight="36.0" prefWidth="392.0">
                      <children>
                         <Button fx:id="customerSaveBtn" mnemonicParsing="false" onAction="#clickSaveCustomerBtn" style="-fx-background-color: green;" text="Save" textFill="WHITE">
                            <font>
@@ -94,6 +94,7 @@
                         </Button>
                      </children>
                   </HBox>
+                  <Button layoutX="605.0" layoutY="24.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: yellow;" text="Search" />
                </children>
             </AnchorPane>
             <AnchorPane prefHeight="289.0" prefWidth="800.0">

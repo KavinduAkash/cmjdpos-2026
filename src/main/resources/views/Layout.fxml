@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.cmjdpos.LayoutController">
    <left>
       <VBox prefHeight="600.0" prefWidth="200.0" style="-fx-background-color: lightgreen;" BorderPane.alignment="CENTER">
@@ -19,7 +18,7 @@
                   <Image url="@../images/keells-logo.png" />
                </image>
             </ImageView>
-            <Button mnemonicParsing="false" prefHeight="58.0" prefWidth="224.0" style="-fx-background-color: green;" text="Customer" textFill="WHITE">
+            <Button fx:id="customerNavBtn" mnemonicParsing="false" onAction="#clickCustomerNavBtn" prefHeight="58.0" prefWidth="224.0" style="-fx-background-color: green;" text="Customer" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="22.0" />
                </font>
@@ -27,7 +26,7 @@
                   <Insets bottom="2.0" top="2.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="58.0" prefWidth="224.0" style="-fx-background-color: green;" text="Item" textFill="WHITE">
+            <Button fx:id="itemNavBtn" mnemonicParsing="false" onAction="#clickItemNavBtn" prefHeight="58.0" prefWidth="224.0" style="-fx-background-color: green;" text="Item" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="22.0" />
                </font>
@@ -35,7 +34,7 @@
                   <Insets bottom="2.0" top="2.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="58.0" prefWidth="224.0" style="-fx-background-color: green;" text="Order" textFill="WHITE">
+            <Button fx:id="orderNavBtn" mnemonicParsing="false" onAction="#clickOrderNavBtn" prefHeight="58.0" prefWidth="224.0" style="-fx-background-color: green;" text="Order" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="22.0" />
                </font>
@@ -47,6 +46,6 @@
       </VBox>
    </left>
    <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: yellow;" BorderPane.alignment="CENTER" />
+      <AnchorPane fx:id="mainPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: yellow;" BorderPane.alignment="CENTER" />
    </center>
 </BorderPane>

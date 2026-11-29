@@ -36,7 +36,15 @@ public class CustomerController implements Initializable {
     
     @FXML
     void clickSaveCustomerBtn(ActionEvent event) {
-        System.out.println("Working...");
+        
+        String id = customerIdTextField.getText();
+        String name = customerNameTextField.getText();
+        String phone = customerPhoneTextField.getText();
+        String email = customerEmailTextFiled.getText();
+        String address = customerAddressTextArea.getText();
+        
+        System.out.println("id: " + id + ", name: " + name + ", phone: " + phone + ", email: " + email + ", address: " + address);
+    
     }
     
 }

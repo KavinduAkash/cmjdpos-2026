@@ -8,6 +8,7 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -65,15 +66,15 @@ public class CustomerController implements Initializable {
             int result = ptsm.executeUpdate();
             
             if(result > 0) {
-                System.out.println("Customer saved successfully!");
+                new Alert(Alert.AlertType.INFORMATION, "Customer saved successfully!").show();
             } else {
-                System.out.println("Something went wrong!");
+                new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
             }
         
         } catch(Exception e) {
            // Handle in this way
            e.printStackTrace();
-           System.out.println("Something went wrong!");
+           new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
         }
     }
     

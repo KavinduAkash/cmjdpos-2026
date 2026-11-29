@@ -30,9 +30,7 @@ CREATE TABLE order_detail (
     item_id INT,
     qty INT,
     unit_price DECIMAL(10,2),
-
     PRIMARY KEY (id),
-
     FOREIGN KEY (order_id) REFERENCES orders(id),
     FOREIGN KEY (item_id) REFERENCES item(id)
 );

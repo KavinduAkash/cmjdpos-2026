@@ -94,7 +94,7 @@
                         </Button>
                      </children>
                   </HBox>
-                  <Button layoutX="605.0" layoutY="24.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: yellow;" text="Search" />
+                  <Button layoutX="605.0" layoutY="24.0" mnemonicParsing="false" onAction="#clickSearchBtn" prefHeight="26.0" prefWidth="152.0" style="-fx-background-color: yellow;" text="Search" />
                </children>
             </AnchorPane>
             <AnchorPane prefHeight="289.0" prefWidth="800.0">

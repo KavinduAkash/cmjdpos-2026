@@ -60,6 +60,8 @@ public class CustomerController implements Initializable {
     @FXML
     private TableColumn<Customer, String> customerAddressCol;
     
+    
+    final String CUSTOMER_ID_REGEX = "^[0-9]+$";
     final String CUSTOMER_NAME_REGEX = "^[A-Za-z][A-Za-z .'-]{1,98}[A-Za-z.]$";
     final String CUSTOMER_PHONE_REGEX = "^(?:(?:\\+94|94)|0)(?:7[0-8][0-9]{7}|[1-9][0-9]{8})$";
     final String CUSTOMER_EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
@@ -158,6 +160,52 @@ public class CustomerController implements Initializable {
             
             ObservableList<Customer> obList = FXCollections.observableArrayList(customerList);
             customerTbl.setItems(obList);
+            
+        } catch(Exception e) {
+           e.printStackTrace();
+           new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+    }
+    
+    @FXML
+    void clickSearchBtn(ActionEvent event) {
+        try {
+        
+            String id = customerIdTextField.getText();
+            
+            if(!id.matches(CUSTOMER_ID_REGEX)) {
+                new Alert(Alert.AlertType.ERROR, "Invalid Id!").show();
+            } else {
+                
+                int cusId = Integer.parseInt(id);
+                
+                final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
+                final String DB_USERNAME = "root"; // admin, Admin
+                final String DB_PASSWORD = "ijse";
+
+                Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+
+                String sql = "SELECT * FROM customer WHERE id=?";
+
+                PreparedStatement ptsm = connection.prepareStatement(sql);
+                
+                ptsm.setInt(1, cusId);
+                
+                ResultSet r = ptsm.executeQuery();
+                
+                if(r.next()) {
+                    String cname = r.getString("name");
+                    String cphone = r.getString("phone");
+                    String cemail = r.getString("email");
+                    String caddress = r.getString("address");
+                    
+                    customerNameTextField.setText(cname);
+                    customerPhoneTextField.setText(cphone);
+                    customerEmailTextFiled.setText(cemail);
+                    customerAddressTextArea.setText(caddress);
+                }
+                
+            }
             
         } catch(Exception e) {
            e.printStackTrace();

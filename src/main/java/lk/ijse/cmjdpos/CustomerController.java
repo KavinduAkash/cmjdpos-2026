@@ -8,11 +8,14 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -100,6 +103,9 @@ public class CustomerController implements Initializable {
 
     @FXML
     private Button customerSaveBtn;
+    
+    @FXML
+    private TableView<Customer> customerTbl;
     
     
     final String CUSTOMER_NAME_REGEX = "^[A-Za-z][A-Za-z .'-]{1,98}[A-Za-z.]$";
@@ -191,8 +197,8 @@ public class CustomerController implements Initializable {
                 customerList.add(c);
             }
             
-            System.out.println(customerList);
-            System.out.println(customerList.size());
+            ObservableList<Customer> obList = FXCollections.observableArrayList(customerList);
+            customerTbl.setItems(obList);
             
         } catch(Exception e) {
            e.printStackTrace();

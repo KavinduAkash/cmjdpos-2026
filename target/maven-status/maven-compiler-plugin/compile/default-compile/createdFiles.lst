@@ -3,4 +3,5 @@ lk/ijse/cmjdpos/Cmjdpos.class
 lk/ijse/cmjdpos/App.class
 lk/ijse/cmjdpos/ItemController.class
 lk/ijse/cmjdpos/CustomerController.class
+lk/ijse/cmjdpos/Customer.class
 lk/ijse/cmjdpos/LayoutController.class

@@ -5,6 +5,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -163,6 +165,8 @@ public class CustomerController implements Initializable {
     private void loadCustomerTbl() {
         try {
             
+            ArrayList<Customer> customerList =  new ArrayList<Customer>();
+            
             final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
             final String DB_USERNAME = "root"; // admin, Admin
             final String DB_PASSWORD = "ijse";
@@ -176,7 +180,6 @@ public class CustomerController implements Initializable {
             ResultSet r = ptsm.executeQuery(); // SELECT -> executeQuery()
             
             while(r.next()) {
-                
                 Customer c = new Customer(
                         r.getInt("id"), 
                         r.getString("name"), 
@@ -185,7 +188,11 @@ public class CustomerController implements Initializable {
                         r.getString("address")
                 );
                 
+                customerList.add(c);
             }
+            
+            System.out.println(customerList);
+            System.out.println(customerList.size());
             
         } catch(Exception e) {
            e.printStackTrace();

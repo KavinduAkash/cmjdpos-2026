@@ -213,4 +213,14 @@ public class CustomerController implements Initializable {
         }
     }
     
+    
+    @FXML
+    void clickResetBtn(ActionEvent event) {
+        customerIdTextField.setText("");
+        customerNameTextField.setText("");
+        customerPhoneTextField.setText("");
+        customerEmailTextFiled.setText("");
+        customerAddressTextArea.setText("");
+    }
+    
 }

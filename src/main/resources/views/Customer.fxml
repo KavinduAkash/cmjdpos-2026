@@ -84,7 +84,7 @@
                               <Insets left="5.0" right="5.0" />
                            </HBox.margin>
                         </Button>
-                        <Button mnemonicParsing="false" style="-fx-background-color: orange;" text="Reset" textFill="WHITE">
+                        <Button mnemonicParsing="false" onAction="#clickResetBtn" style="-fx-background-color: orange;" text="Reset" textFill="WHITE">
                            <font>
                               <Font size="14.0" />
                            </font>

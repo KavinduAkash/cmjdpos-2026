@@ -101,11 +101,11 @@
                <children>
                   <TableView fx:id="customerTbl" layoutX="44.0" layoutY="14.0" prefHeight="262.0" prefWidth="715.0">
                     <columns>
-                      <TableColumn prefWidth="93.0" text="ID" />
-                      <TableColumn minWidth="1.0" prefWidth="123.0" text="Name" />
-                        <TableColumn prefWidth="156.0" text="Phone" />
-                        <TableColumn prefWidth="158.0" text="Email" />
-                        <TableColumn prefWidth="184.0" text="Address" />
+                      <TableColumn fx:id="customerIdCol" prefWidth="93.0" text="ID" />
+                      <TableColumn fx:id="customerNameCol" minWidth="1.0" prefWidth="123.0" text="Name" />
+                        <TableColumn fx:id="customerPhoneCol" prefWidth="156.0" text="Phone" />
+                        <TableColumn fx:id="customerEmailCol" prefWidth="158.0" text="Email" />
+                        <TableColumn fx:id="customerAddressCol" prefWidth="184.0" text="Address" />
                     </columns>
                   </TableView>
                </children>

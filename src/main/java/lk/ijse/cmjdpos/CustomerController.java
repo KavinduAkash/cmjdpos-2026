@@ -15,74 +15,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
-
-class Customer {
-    private int id;
-    private String name;
-    private String phone;
-    private String email;
-    private String address;
-
-    public Customer() {
-    }
-
-    public Customer(int id, String name, String phone, String email, String address) {
-        this.id = id;
-        this.name = name;
-        this.phone = phone;
-        this.email = email;
-        this.address = address;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    @Override
-    public String toString() {
-        return "Customer{" + "id=" + id + ", name=" + name + ", phone=" + phone + ", email=" + email + ", address=" + address + '}';
-    }
-}
 
 public class CustomerController implements Initializable {
 
@@ -107,6 +45,20 @@ public class CustomerController implements Initializable {
     @FXML
     private TableView<Customer> customerTbl;
     
+    @FXML
+    private TableColumn<Customer, Integer> customerIdCol;
+    
+    @FXML
+    private TableColumn<Customer, String> customerNameCol;
+    
+    @FXML
+    private TableColumn<Customer, String> customerPhoneCol;
+    
+    @FXML
+    private TableColumn<Customer, String> customerEmailCol;
+    
+    @FXML
+    private TableColumn<Customer, String> customerAddressCol;
     
     final String CUSTOMER_NAME_REGEX = "^[A-Za-z][A-Za-z .'-]{1,98}[A-Za-z.]$";
     final String CUSTOMER_PHONE_REGEX = "^(?:(?:\\+94|94)|0)(?:7[0-8][0-9]{7}|[1-9][0-9]{8})$";
@@ -115,6 +67,13 @@ public class CustomerController implements Initializable {
     
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        
+        customerIdCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        customerNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+        customerPhoneCol.setCellValueFactory(new PropertyValueFactory<>("phone"));
+        customerEmailCol.setCellValueFactory(new PropertyValueFactory<>("email"));
+        customerAddressCol.setCellValueFactory(new PropertyValueFactory<>("address"));
+        
         loadCustomerTbl();
     }
     

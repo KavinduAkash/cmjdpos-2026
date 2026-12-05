@@ -4,6 +4,7 @@ import java.net.URL;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -41,7 +42,7 @@ public class CustomerController implements Initializable {
     
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        
+        loadCustomerTbl();
     }
     
     @FXML
@@ -88,6 +89,37 @@ public class CustomerController implements Initializable {
             }
         } catch(Exception e) {
            // Handle in this way
+           e.printStackTrace();
+           new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+    }
+    
+    
+    private void loadCustomerTbl() {
+        try {
+            
+            final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
+            final String DB_USERNAME = "root"; // admin, Admin
+            final String DB_PASSWORD = "ijse";
+            
+            Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+            
+            String sql = "SELECT * FROM customer";
+            
+            PreparedStatement ptsm = connection.prepareStatement(sql);
+            
+            ResultSet r = ptsm.executeQuery(); // SELECT -> executeQuery()
+            
+            while(r.next()) {
+                System.out.println(r.getInt("id"));
+                System.out.println(r.getString("name"));
+                System.out.println(r.getString("phone"));
+                System.out.println(r.getString("email"));
+                System.out.println(r.getString("address"));
+                System.out.println("========================");
+            }
+            
+        } catch(Exception e) {
            e.printStackTrace();
            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
         }

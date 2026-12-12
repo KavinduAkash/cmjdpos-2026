@@ -9,6 +9,14 @@ public class DbConnection {
     final String DB_USERNAME = "root";
     final String DB_PASSWORD = "ijse";
     
+    private DbConnection() {
+    }
+    
+    public DbConnection getInstance() {
+        DbConnection dbc = new DbConnection();
+        return dbc;
+    }
+    
     public Connection getConnection() throws SQLException {
         Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
         return connection;

@@ -96,7 +96,7 @@ public class CustomerController implements Initializable {
                 new Alert(Alert.AlertType.ERROR, "Invalid Email!").show();
             } else {
                 
-                Connection connection = new DbConnection().getConnection();
+                Connection connection = DbConnection.getInstance().getConnection(); // connection | dbconnection class obj
                 
                 // INSERT INTO customer(name, phone, email, address) VALUES("Kavindu", "0765544422", "kavindu@ijse.lk", "Panadura")
                 String sql = "INSERT INTO customer(name, phone, email, address) VALUES(?, ?, ?, ?)";
@@ -132,7 +132,7 @@ public class CustomerController implements Initializable {
             
             ArrayList<Customer> customerList =  new ArrayList<Customer>();
             
-            Connection connection = new DbConnection().getConnection();
+            Connection connection = DbConnection.getInstance().getConnection();
             
             String sql = "SELECT * FROM customer";
             
@@ -173,7 +173,7 @@ public class CustomerController implements Initializable {
                 
                 int cusId = Integer.parseInt(id);
                 
-                Connection connection = new DbConnection().getConnection();
+                Connection connection = DbConnection.getInstance().getConnection();
 
                 String sql = "SELECT * FROM customer WHERE id=?";
 
@@ -237,7 +237,7 @@ public class CustomerController implements Initializable {
                 new Alert(Alert.AlertType.ERROR, "Invalid Email!").show();
             } else {
             
-                Connection connection = new DbConnection().getConnection();
+                Connection connection = DbConnection.getInstance().getConnection();
 
                 // UPDATE customer SET name=?, phone=?, email=?, address=? WHERE id=?
                 String sql = "UPDATE customer SET name=?, phone=?, email=?, address=? WHERE id=?";
@@ -280,7 +280,7 @@ public class CustomerController implements Initializable {
                 
                 int id = Integer.parseInt(idc);
                 
-                Connection connection = new DbConnection().getConnection();    
+                Connection connection = DbConnection.getInstance().getConnection();   
 
                 // DELETE FROM customer WHERE id=?
                 String sql = "DELETE FROM customer WHERE id=?";

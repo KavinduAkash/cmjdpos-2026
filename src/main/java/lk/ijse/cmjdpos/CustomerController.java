@@ -216,11 +216,113 @@ public class CustomerController implements Initializable {
     
     @FXML
     void clickResetBtn(ActionEvent event) {
+        clearnCustomerForm();
+    }
+    
+    private void clearnCustomerForm() {
         customerIdTextField.setText("");
         customerNameTextField.setText("");
         customerPhoneTextField.setText("");
         customerEmailTextFiled.setText("");
         customerAddressTextArea.setText("");
+    }
+    
+    @FXML
+    void clickUpdateCustomer(ActionEvent event) {
+        try {
+            
+            String idc = customerIdTextField.getText().trim();
+            int id = Integer.parseInt(idc);
+            
+            String name = customerNameTextField.getText().trim();
+            String phone = customerPhoneTextField.getText().trim();
+            String email = customerEmailTextFiled.getText().trim();
+            String address = customerAddressTextArea.getText().trim();
+
+            if(!name.matches(CUSTOMER_NAME_REGEX)) {
+                new Alert(Alert.AlertType.ERROR, "Invalid Name!").show();
+            } else if (!phone.matches(CUSTOMER_PHONE_REGEX)) {
+                new Alert(Alert.AlertType.ERROR, "Invalid Phone!").show();
+            } else if(!email.matches(CUSTOMER_EMAIL_REGEX)) {
+                new Alert(Alert.AlertType.ERROR, "Invalid Email!").show();
+            } else {
+            
+                final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
+                final String DB_USERNAME = "root"; // admin, Admin
+                final String DB_PASSWORD = "ijse";
+
+                Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+
+                // UPDATE customer SET name=?, phone=?, email=?, address=? WHERE id=?
+                String sql = "UPDATE customer SET name=?, phone=?, email=?, address=? WHERE id=?";
+
+                PreparedStatement ptsm = connection.prepareStatement(sql);
+
+                ptsm.setString(1, name);
+                ptsm.setString(2, phone);
+                ptsm.setString(3, email);
+                ptsm.setString(4, address);
+                ptsm.setInt(5, id);
+
+                int result = ptsm.executeUpdate();
+
+                if(result > 0) {
+                    new Alert(Alert.AlertType.INFORMATION, "Customer updated successfully!").show();
+                    loadCustomerTbl();
+                    clearnCustomerForm();
+                } else {
+                    new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+                }
+                
+            }
+            
+        } catch(Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+    }
+    
+    @FXML
+    void clickDeleteCustomer(ActionEvent event) {
+        try {
+            
+            String idc = customerIdTextField.getText().trim();
+            
+            if(!idc.matches(CUSTOMER_ID_REGEX)) {
+                new Alert(Alert.AlertType.ERROR, "Invalid ID!").show();
+            } else {
+                
+                int id = Integer.parseInt(idc);
+            
+                final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
+                final String DB_USERNAME = "root"; // admin, Admin
+                final String DB_PASSWORD = "ijse";
+
+                Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+
+                // DELETE FROM customer WHERE id=?
+                String sql = "DELETE FROM customer WHERE id=?";
+
+                PreparedStatement ptsm = connection.prepareStatement(sql);
+
+                ptsm.setInt(1, id);
+
+                int result = ptsm.executeUpdate();
+
+                if(result > 0) {
+                    new Alert(Alert.AlertType.INFORMATION, "Customer deleted successfully!").show();
+                    loadCustomerTbl();
+                    clearnCustomerForm();
+                } else {
+                    new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+                }
+                
+            }
+            
+        } catch(Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
     }
     
 }

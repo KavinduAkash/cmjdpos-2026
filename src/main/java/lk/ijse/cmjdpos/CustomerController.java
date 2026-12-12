@@ -279,11 +279,8 @@ public class CustomerController implements Initializable {
             } else {
                 
                 int id = Integer.parseInt(idc);
-            
                 
-                
-                DbConnection dbc = new DbConnection();
-                
+                Connection connection = new DbConnection().getConnection();    
 
                 // DELETE FROM customer WHERE id=?
                 String sql = "DELETE FROM customer WHERE id=?";

@@ -95,13 +95,9 @@ public class CustomerController implements Initializable {
             } else if(!email.matches(CUSTOMER_EMAIL_REGEX)) {
                 new Alert(Alert.AlertType.ERROR, "Invalid Email!").show();
             } else {
-            
-                final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
-                final String DB_USERNAME = "root"; // admin, Admin
-                final String DB_PASSWORD = "ijse";
-
-                Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
-
+                
+                Connection connection = new DbConnection().getConnection();
+                
                 // INSERT INTO customer(name, phone, email, address) VALUES("Kavindu", "0765544422", "kavindu@ijse.lk", "Panadura")
                 String sql = "INSERT INTO customer(name, phone, email, address) VALUES(?, ?, ?, ?)";
 
@@ -116,6 +112,8 @@ public class CustomerController implements Initializable {
 
                 if(result > 0) {
                     new Alert(Alert.AlertType.INFORMATION, "Customer saved successfully!").show();
+                    loadCustomerTbl();
+                    clearnCustomerForm();
                 } else {
                     new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
                 }
@@ -134,11 +132,7 @@ public class CustomerController implements Initializable {
             
             ArrayList<Customer> customerList =  new ArrayList<Customer>();
             
-            final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
-            final String DB_USERNAME = "root"; // admin, Admin
-            final String DB_PASSWORD = "ijse";
-            
-            Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+            Connection connection = new DbConnection().getConnection();
             
             String sql = "SELECT * FROM customer";
             
@@ -179,11 +173,7 @@ public class CustomerController implements Initializable {
                 
                 int cusId = Integer.parseInt(id);
                 
-                final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
-                final String DB_USERNAME = "root"; // admin, Admin
-                final String DB_PASSWORD = "ijse";
-
-                Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+                Connection connection = new DbConnection().getConnection();
 
                 String sql = "SELECT * FROM customer WHERE id=?";
 
@@ -247,11 +237,7 @@ public class CustomerController implements Initializable {
                 new Alert(Alert.AlertType.ERROR, "Invalid Email!").show();
             } else {
             
-                final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
-                final String DB_USERNAME = "root"; // admin, Admin
-                final String DB_PASSWORD = "ijse";
-
-                Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+                Connection connection = new DbConnection().getConnection();
 
                 // UPDATE customer SET name=?, phone=?, email=?, address=? WHERE id=?
                 String sql = "UPDATE customer SET name=?, phone=?, email=?, address=? WHERE id=?";
@@ -294,11 +280,10 @@ public class CustomerController implements Initializable {
                 
                 int id = Integer.parseInt(idc);
             
-                final String DB_URL = "jdbc:mysql://localhost:3306/cmjdpos";
-                final String DB_USERNAME = "root"; // admin, Admin
-                final String DB_PASSWORD = "ijse";
-
-                Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
+                
+                
+                DbConnection dbc = new DbConnection();
+                
 
                 // DELETE FROM customer WHERE id=?
                 String sql = "DELETE FROM customer WHERE id=?";

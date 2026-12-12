@@ -1,4 +1,4 @@
-package lk.ijse.cmjdpos;
+package lk.ijse.cmjdpos.model;
 
 public class Customer {
     private int id;

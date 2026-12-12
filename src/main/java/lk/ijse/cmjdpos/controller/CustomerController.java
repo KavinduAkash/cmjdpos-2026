@@ -1,4 +1,4 @@
-package lk.ijse.cmjdpos;
+package lk.ijse.cmjdpos.controller;
 
 import java.net.URL;
 import java.sql.Connection;
@@ -20,6 +20,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import lk.ijse.cmjdpos.model.Customer;
+import lk.ijse.cmjdpos.DbConnection;
 
 
 public class CustomerController implements Initializable {

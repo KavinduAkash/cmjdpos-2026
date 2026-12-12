@@ -1,4 +1,4 @@
-package lk.ijse.cmjdpos;
+package lk.ijse.cmjdpos.controller;
 
 import java.io.IOException;
 import java.net.URL;
@@ -9,6 +9,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
+import lk.ijse.cmjdpos.Cmjdpos;
 
 public class LayoutController implements Initializable {
 

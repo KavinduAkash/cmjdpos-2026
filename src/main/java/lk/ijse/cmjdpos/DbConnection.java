@@ -12,7 +12,7 @@ public class DbConnection {
     private DbConnection() {
     }
     
-    public DbConnection getInstance() {
+    public static DbConnection getInstance() {
         DbConnection dbc = new DbConnection();
         return dbc;
     }

@@ -10,12 +10,13 @@ public class DbConnection {
     final String DB_PASSWORD = "ijse";
     
     private static DbConnection dbConnection;
+    private Connection connection;
     
-    
-    private DbConnection() {
+    private DbConnection() throws SQLException {
+        connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
     }
     
-    public static DbConnection getInstance() {
+    public static DbConnection getInstance() throws SQLException {
         if(dbConnection==null) {
             dbConnection = new DbConnection();
         }
@@ -24,7 +25,6 @@ public class DbConnection {
     }
     
     public Connection getConnection() throws SQLException {
-        Connection connection = DriverManager.getConnection(DB_URL, DB_USERNAME, DB_PASSWORD);
         return connection;
     }
 }

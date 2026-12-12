@@ -96,7 +96,7 @@ public class CustomerController implements Initializable {
                 new Alert(Alert.AlertType.ERROR, "Invalid Email!").show();
             } else {
                 
-                Connection connection = DbConnection.getInstance().getConnection(); // connection | dbconnection class obj
+                Connection connection = DbConnection.getInstance().getConnection();
                 
                 // INSERT INTO customer(name, phone, email, address) VALUES("Kavindu", "0765544422", "kavindu@ijse.lk", "Panadura")
                 String sql = "INSERT INTO customer(name, phone, email, address) VALUES(?, ?, ?, ?)";

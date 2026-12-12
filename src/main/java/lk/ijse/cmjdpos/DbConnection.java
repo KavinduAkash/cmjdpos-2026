@@ -9,12 +9,18 @@ public class DbConnection {
     final String DB_USERNAME = "root";
     final String DB_PASSWORD = "ijse";
     
+    private static DbConnection dbConnection;
+    
+    
     private DbConnection() {
     }
     
     public static DbConnection getInstance() {
-        DbConnection dbc = new DbConnection();
-        return dbc;
+        if(dbConnection==null) {
+            dbConnection = new DbConnection();
+        }
+        
+        return dbConnection;
     }
     
     public Connection getConnection() throws SQLException {

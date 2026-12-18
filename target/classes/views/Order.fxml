@@ -56,7 +56,7 @@
                   <VBox layoutX="21.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Item ID" />
-                        <ComboBox prefWidth="150.0" style="-fx-border-color: black; -fx-border-width: 0 0 2 0; -fx-background-color: none;" />
+                        <ComboBox fx:id="itemIdComboBox" prefWidth="150.0" style="-fx-border-color: black; -fx-border-width: 0 0 2 0; -fx-background-color: none;" />
                      </children>
                   </VBox>
                   <VBox layoutX="202.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">

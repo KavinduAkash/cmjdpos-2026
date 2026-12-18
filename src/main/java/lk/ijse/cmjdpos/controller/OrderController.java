@@ -20,9 +20,13 @@ public class OrderController implements Initializable {
     @FXML
     private ComboBox<Integer> customerIdComboBox;
     
+    @FXML
+    private ComboBox<Integer> itemIdComboBox;
+    
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         loadCustomerComboBox();
+        loadItemComboBox();
     }
     
     private void loadCustomerComboBox() {
@@ -46,6 +50,34 @@ public class OrderController implements Initializable {
             ObservableList<Integer> obList = FXCollections.observableArrayList(customerIdList);
             
             customerIdComboBox.setItems(obList);
+        
+        } catch(Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+    }
+    
+    private void loadItemComboBox() {
+        List<Integer> itemIdList = new ArrayList<Integer>();
+        
+        try {
+        
+            Connection connection = DbConnection.getInstance().getConnection();
+            
+            String sql = "SELECT * FROM item";
+            
+            PreparedStatement pstm = connection.prepareStatement(sql);
+            
+            ResultSet result = pstm.executeQuery();
+            
+            while(result.next()) {
+                int id = result.getInt("id");
+                itemIdList.add(id);
+            }
+            
+            ObservableList<Integer> obList = FXCollections.observableArrayList(itemIdList);
+            
+            itemIdComboBox.setItems(obList);
         
         } catch(Exception e) {
             e.printStackTrace();

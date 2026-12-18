@@ -2,6 +2,7 @@ lk/ijse/cmjdpos/Cmjdpos.class
 lk/ijse/cmjdpos/controller/CustomerController.class
 lk/ijse/cmjdpos/App.class
 lk/ijse/cmjdpos/controller/LayoutController.class
+lk/ijse/cmjdpos/model/CartTbl.class
 lk/ijse/cmjdpos/DbConnection.class
 lk/ijse/cmjdpos/controller/ItemController.class
 lk/ijse/cmjdpos/controller/OrderController.class

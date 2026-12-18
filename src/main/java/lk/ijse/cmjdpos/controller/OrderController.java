@@ -15,7 +15,10 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import lk.ijse.cmjdpos.DbConnection;
 import lk.ijse.cmjdpos.model.CartTbl;
 
@@ -48,11 +51,51 @@ public class OrderController implements Initializable {
     @FXML
     private TextField orderQtyTextField;
     
+    
+    @FXML
+    private TableView<CartTbl> cartTblView;
+
+    @FXML
+    private TableColumn<CartTbl, Integer> colItemId;
+
+    @FXML
+    private TableColumn<CartTbl, String> colItemName;
+
+    @FXML
+    private TableColumn<CartTbl, Double> colItemPrice;
+
+    @FXML
+    private TableColumn<CartTbl, Double> colItemTotal;
+
+    @FXML
+    private TableColumn<CartTbl, Integer> colNo;
+
+    @FXML
+    private TableColumn<CartTbl, Integer> colOrderQty;
+
+    @FXML
+    private TableColumn<CartTbl, Void> colRemove;
+    
+    @FXML
+    private Label billTotalLbl;
+    
+    
     private List<CartTbl> cartList = new ArrayList<CartTbl>();
+    
+    
+    private double billTotal = 0.0;
     
     
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        
+        colNo.setCellValueFactory(new PropertyValueFactory<>("no"));
+        colItemId.setCellValueFactory(new PropertyValueFactory<>("itemId"));
+        colItemName.setCellValueFactory(new PropertyValueFactory<>("itemName"));
+        colItemPrice.setCellValueFactory(new PropertyValueFactory<>("itemPrice"));
+        colOrderQty.setCellValueFactory(new PropertyValueFactory<>("orderQty"));
+        colItemTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+        
         loadCustomerComboBox();
         loadItemComboBox();
     }
@@ -204,10 +247,21 @@ public class OrderController implements Initializable {
             
             cartList.add(ct);
             
+            billTotal += total;
+            
+            billTotalLbl.setText(Double.toString(billTotal));
+            
+            loadCartTbl();
+            
         } catch(Exception e) {
             e.printStackTrace();
             new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
         }
+    }
+    
+    private void loadCartTbl() {
+        ObservableList<CartTbl> obList = FXCollections.observableArrayList(cartList);
+        cartTblView.setItems(obList);
     }
     
 }

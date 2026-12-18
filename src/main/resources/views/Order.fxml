@@ -32,25 +32,25 @@
                   <VBox layoutX="21.0" layoutY="14.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Customer ID" />
-                        <ComboBox fx:id="customerIdComboBox" prefWidth="150.0" style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0 0 2 0;" />
+                        <ComboBox fx:id="customerIdComboBox" onAction="#selectCustomerIdComboBox" prefWidth="150.0" style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0 0 2 0;" />
                      </children>
                   </VBox>
                   <VBox layoutX="202.0" layoutY="14.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Customer Name" />
-                        <Label text="-" />
+                        <Label fx:id="customerNameLbl" text="-" />
                      </children>
                   </VBox>
                   <VBox layoutX="391.0" layoutY="14.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Customer Phone" />
-                        <Label text="-" />
+                        <Label fx:id="customerPhoneLbl" text="-" />
                      </children>
                   </VBox>
                   <VBox layoutX="606.0" layoutY="14.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Customer Email" />
-                        <Label text="-" />
+                        <Label fx:id="customerEmailLbl" text="-" />
                      </children>
                   </VBox>
                   <VBox layoutX="21.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">

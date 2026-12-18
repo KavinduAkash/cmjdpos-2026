@@ -9,10 +9,12 @@ import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import lk.ijse.cmjdpos.DbConnection;
 
 public class OrderController implements Initializable {
@@ -22,6 +24,15 @@ public class OrderController implements Initializable {
     
     @FXML
     private ComboBox<Integer> itemIdComboBox;
+    
+    @FXML
+    private Label customerNameLbl;
+
+    @FXML
+    private Label customerPhoneLbl;
+    
+    @FXML
+    private Label customerEmailLbl;
     
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -85,4 +96,42 @@ public class OrderController implements Initializable {
         }
     }
     
+    @FXML
+    void selectCustomerIdComboBox(ActionEvent event) {
+        try {
+            
+            int selectedId = customerIdComboBox.getSelectionModel().getSelectedItem();
+            
+            Connection connection = DbConnection.getInstance().getConnection();
+            
+            String sql = "SELECT * FROM customer WHERE id=?";
+            
+            PreparedStatement pstm = connection.prepareStatement(sql);
+            
+            pstm.setInt(1, selectedId);
+            
+            ResultSet result = pstm.executeQuery();
+            
+            if(result.next()) {
+                String name = result.getString("name");
+                String phone = result.getString("phone");
+                String email = result.getString("email");
+                
+                customerNameLbl.setText(name);
+                customerPhoneLbl.setText(phone);
+                customerEmailLbl.setText(email);
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Customer not found!").show();
+            }
+        
+        } catch(Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+    }
+    
 }
+
+
+
+

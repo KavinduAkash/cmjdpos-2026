@@ -1,22 +1,50 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package lk.ijse.cmjdpos.controller;
 
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
+import lk.ijse.cmjdpos.DbConnection;
 
-/**
- *
- * @author kavinduakash
- */
 public class OrderController implements Initializable {
 
+    @FXML
+    private ComboBox<?> customerIdComboBox;
+    
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        loadCustomerComboBox();
+    }
+    
+    private void loadCustomerComboBox() {
+        List<Integer> customerIdList = new ArrayList<Integer>();
         
+        try {
+        
+            Connection connection = DbConnection.getInstance().getConnection();
+            
+            String sql = "SELECT * FROM customer";
+            
+            PreparedStatement pstm = connection.prepareStatement(sql);
+            
+            ResultSet result = pstm.executeQuery();
+            
+            while(result.next()) {
+                int id = result.getInt("id");
+                customerIdList.add(id);
+            }
+            
+        } catch(Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
     }
     
 }

@@ -80,7 +80,7 @@
                   <VBox layoutX="607.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Order Qty" />
-                        <TextField style="-fx-border-color: black; -fx-border-width: 0 0 2 0; -fx-background-color: none;" />
+                        <TextField fx:id="orderQtyTextField" style="-fx-border-color: black; -fx-border-width: 0 0 2 0; -fx-background-color: none;" />
                      </children>
                   </VBox>
                   <HBox alignment="CENTER_RIGHT" layoutX="593.0" layoutY="150.0" prefHeight="46.0" prefWidth="164.0">
@@ -90,7 +90,7 @@
                               <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                            </HBox.margin>
                         </Button>
-                        <Button mnemonicParsing="false" style="-fx-background-color: blue;" text="Add to Cart" textFill="WHITE">
+                        <Button mnemonicParsing="false" onAction="#clickAddToCart" style="-fx-background-color: blue;" text="Add to Cart" textFill="WHITE">
                            <HBox.margin>
                               <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                            </HBox.margin>

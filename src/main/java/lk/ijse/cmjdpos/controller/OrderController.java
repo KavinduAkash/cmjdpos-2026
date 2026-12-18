@@ -15,7 +15,9 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import lk.ijse.cmjdpos.DbConnection;
+import lk.ijse.cmjdpos.model.CartTbl;
 
 public class OrderController implements Initializable {
 
@@ -42,6 +44,11 @@ public class OrderController implements Initializable {
 
     @FXML
     private Label itemQtyLbl;
+    
+    @FXML
+    private TextField orderQtyTextField;
+    
+    private List<CartTbl> cartList = new ArrayList<CartTbl>();
     
     
     @Override
@@ -170,6 +177,33 @@ public class OrderController implements Initializable {
                 new Alert(Alert.AlertType.ERROR, "Item not found!").show();
             }
         
+        } catch(Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+    }
+    
+    @FXML
+    void clickAddToCart(ActionEvent event) {
+        try {
+        
+            int itemId = itemIdComboBox.getSelectionModel().getSelectedItem();
+            String itemName = itemNameLbl.getText();
+            double itemPrice = Double.parseDouble(itemPriceLbl.getText());
+            int orderQty = Integer.parseInt(orderQtyTextField.getText());
+            double total = itemPrice * orderQty;
+            
+            CartTbl ct = new CartTbl();
+            
+            ct.setNo(cartList.size() + 1);
+            ct.setItemId(itemId);
+            ct.setItemName(itemName);
+            ct.setOrderQty(orderQty);
+            ct.setItemPrice(itemPrice);
+            ct.setTotal(total);
+            
+            cartList.add(ct);
+            
         } catch(Exception e) {
             e.printStackTrace();
             new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();

@@ -56,25 +56,25 @@
                   <VBox layoutX="21.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Item ID" />
-                        <ComboBox fx:id="itemIdComboBox" prefWidth="150.0" style="-fx-border-color: black; -fx-border-width: 0 0 2 0; -fx-background-color: none;" />
+                        <ComboBox fx:id="itemIdComboBox" onAction="#selectItemComboBox" prefWidth="150.0" style="-fx-border-color: black; -fx-border-width: 0 0 2 0; -fx-background-color: none;" />
                      </children>
                   </VBox>
                   <VBox layoutX="202.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Item Name" />
-                        <Label text="-" />
+                        <Label fx:id="itemNameLbl" text="-" />
                      </children>
                   </VBox>
                   <VBox layoutX="316.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Item Available Qty" />
-                        <Label fx:id="itemQtyValeLbl" text="-" />
+                        <Label fx:id="itemQtyLbl" text="-" />
                      </children>
                   </VBox>
                   <VBox layoutX="467.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">
                      <children>
                         <Label text="Unit Price" />
-                        <Label text="-" />
+                        <Label fx:id="itemPriceLbl" text="-" />
                      </children>
                   </VBox>
                   <VBox layoutX="607.0" layoutY="82.0" prefHeight="46.0" prefWidth="150.0">

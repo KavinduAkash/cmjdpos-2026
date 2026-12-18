@@ -34,6 +34,16 @@ public class OrderController implements Initializable {
     @FXML
     private Label customerEmailLbl;
     
+    @FXML
+    private Label itemNameLbl;
+
+    @FXML
+    private Label itemPriceLbl;
+
+    @FXML
+    private Label itemQtyLbl;
+    
+    
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         loadCustomerComboBox();
@@ -122,6 +132,42 @@ public class OrderController implements Initializable {
                 customerEmailLbl.setText(email);
             } else {
                 new Alert(Alert.AlertType.ERROR, "Customer not found!").show();
+            }
+        
+        } catch(Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+    }
+    
+    @FXML
+    void selectItemComboBox(ActionEvent event) {
+        try {
+            
+            int selectedId = itemIdComboBox.getSelectionModel().getSelectedItem();
+            
+            Connection connection = DbConnection.getInstance().getConnection();
+            
+            String sql = "SELECT * FROM item WHERE id=?";
+            
+            PreparedStatement pstm = connection.prepareStatement(sql);
+            
+            pstm.setInt(1, selectedId);
+            
+            ResultSet result = pstm.executeQuery();
+            
+            if(result.next()) {
+                
+                String name = result.getString("name");
+                int qty = result.getInt("qty");
+                double unitPrice = result.getDouble("unitPrice");
+                
+                itemNameLbl.setText(name);
+                itemQtyLbl.setText(Integer.toString(qty));
+                itemPriceLbl.setText(Double.toString(unitPrice));
+                
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Item not found!").show();
             }
         
         } catch(Exception e) {
